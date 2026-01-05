@@ -8,6 +8,7 @@ use Slim\App;
 
 return static function (App $app, ContainerInterface $container): void {
     $config = $container->get('config');
+    $app->addBodyParsingMiddleware();
     $app->addErrorMiddleware($config['debug'], $config['env'] !== 'test', true
     );
 };
