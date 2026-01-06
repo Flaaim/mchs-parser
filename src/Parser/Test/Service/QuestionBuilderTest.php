@@ -2,6 +2,7 @@
 
 namespace App\Parser\Test\Service;
 
+use App\Parser\Service\AnswerBuilder;
 use App\Parser\Service\QuestionBuilder;
 use PHPUnit\Framework\TestCase;
 
@@ -9,14 +10,20 @@ class QuestionBuilderTest extends TestCase
 {
     public function testSuccess(): void
     {
-        $builder = new QuestionBuilder();
+        $builder = new QuestionBuilder(
+            new AnswerBuilder()
+        );
         $question = $builder->build($this->resultDataProvider());
 
         self::assertEquals($this->resultDataProvider()['current_question']['content'], $question->getContent());
         self::assertCount(4, $question->getAnswers());
 
         $answers = $question->getAnswers()->toArray();
+
+        self::assertEquals('42f2cfb8-31ca-4f9f-afc1-ca43f2644823', $answers[0]->getId()->getValue());
+
         self::assertTrue($answers[2]->isCorrect());
+        self::assertTrue($answers[0]->isCorrect());
         self::assertFalse($answers[1]->isCorrect());
     }
 
@@ -58,7 +65,7 @@ class QuestionBuilderTest extends TestCase
         'questions_statuses' => [],
         'valid_answer' => 'e5da62c5-923e-478d-83b6-5e4ae41a0e91',
         'questions_passed' => 0,
-        'valid_answers' => 'e5da62c5-923e-478d-83b6-5e4ae41a0e91'
+        'valid_answers' => 'e5da62c5-923e-478d-83b6-5e4ae41a0e91,42f2cfb8-31ca-4f9f-afc1-ca43f2644823'
       ];
 
     }
