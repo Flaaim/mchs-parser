@@ -5,7 +5,7 @@ namespace App\Parser\Service;
 use App\Parser\Entity\Answer;
 use App\Shared\Domain\ValueObject\Id;
 
-class AnswerBuilder
+readonly class AnswerBuilder
 {
     public function buildAnswer(array $answer, string $valid_answers): Answer
     {
