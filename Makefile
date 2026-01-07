@@ -34,6 +34,7 @@ composer-update:
 
 app-lint:
 	docker-compose run --rm php-cli composer lint
+	docker-compose run --rm php-cli composer cs-check
 
 app-test-unit:
 	docker-compose run --rm php-cli composer test -- --testsuite=Unit

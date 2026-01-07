@@ -29,7 +29,9 @@
     "scripts" : {
       "app": "php bin/app.php --ansi ",
       "lint": "phplint",
-      "test": "phpunit --colors=always"
+      "test": "phpunit --colors=always",
+      "cs-check": "phpcs",
+      "cs-fix": "phpcbf"
     },
     "require-dev": {
         "overtrue/phplint": "^9.6",
