@@ -31,7 +31,8 @@
       "lint": "phplint",
       "test": "phpunit --colors=always",
       "cs-check": "phpcs",
-      "cs-fix": "phpcbf"
+      "cs-fix": "phpcbf",
+      "psalm": "psalm --set-baseline=psalm-baseline.xml"
     },
     "require-dev": {
         "overtrue/phplint": "^9.6",
