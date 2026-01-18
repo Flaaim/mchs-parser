@@ -12,7 +12,7 @@ use Slim\Psr7\Factory\StreamFactory;
 
 class WebTestCase extends TestCase
 {
-    public static function json($method, $uri, $body = []): RequestInterface
+    public static function json($method, $uri, $body = []): ServerRequestInterface
     {
         $request = self::request($method, $uri)
             ->withHeader('Content-Type', 'application/json')
