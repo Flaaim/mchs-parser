@@ -13,7 +13,7 @@ return [
         $config = $container->get('config')['twig'];
         $loader = new FilesystemLoader();
 
-        foreach($config['template_dirs'] as $alias => $file) {
+        foreach ($config['template_dirs'] as $alias => $file) {
             $loader->addPath($file, $alias);
         }
 
@@ -43,6 +43,7 @@ return [
                 FilesystemLoader::MAIN_NAMESPACE => __DIR__ . '/../../templates',
             ],
             'cache_dir' =>  __DIR__ . '/../../var/cache/twig',
+            'extensions' => [],
         ]
     ]
 ];

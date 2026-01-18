@@ -10,13 +10,13 @@ use Doctrine\Common\Collections\Collection;
 readonly class QuestionResponse implements \JsonSerializable
 {
     private function __construct(
-        private Id $id,
-        private int $number,
-        private string $content,
-        private string $type,
-        private Collection $answers
-    )
-    {}
+        public Id $id,
+        public int $number,
+        public string $content,
+        public string $type,
+        public Collection $answers
+    ) {
+    }
     public static function fromQuestion(Question $question): self
     {
         return new self(
@@ -35,7 +35,7 @@ readonly class QuestionResponse implements \JsonSerializable
             'number' => $this->number,
             'content' => $this->content,
             'type' => $this->type,
-            'answers' => array_map(function(Answer $answer) {
+            'answers' => array_map(function (Answer $answer) {
                 return [
                     'id' => $answer->getId()->getValue(),
                     'content' => $answer->getContent(),
