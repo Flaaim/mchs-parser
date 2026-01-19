@@ -13,8 +13,8 @@ readonly class Question
         private string $content,
         private string $type,
         private Collection $answers
-    )
-    {}
+    ) {
+    }
     public function getId(): Id
     {
         return $this->id;

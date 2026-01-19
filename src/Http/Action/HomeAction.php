@@ -4,7 +4,6 @@ namespace App\Http\Action;
 
 use App\Http\Http;
 use App\Http\JsonResponse;
-use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;

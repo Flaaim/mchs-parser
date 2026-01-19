@@ -39,5 +39,4 @@ class AnswerBuilderTest extends TestCase
         self::assertEquals('400 м2 и более', $answer->getContent());
         self::assertFalse($answer->isCorrect());
     }
-
 }

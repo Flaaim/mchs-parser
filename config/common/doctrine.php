@@ -12,7 +12,6 @@ use Doctrine\ORM\Tools\Console\EntityManagerProvider;
 use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
 use Psr\Container\ContainerInterface;
 
-
 return [
     EntityManagerInterface::class => function (ContainerInterface $container) {
         $settings = $container->get('config')['doctrine'];

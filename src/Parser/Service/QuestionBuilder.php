@@ -7,11 +7,11 @@ use App\Shared\Domain\ValueObject\Id;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 
-
 readonly class QuestionBuilder
 {
     public function __construct(private AnswerBuilder $answerBuilder)
-    {}
+    {
+    }
     public function build(array $result): Question
     {
         return new Question(

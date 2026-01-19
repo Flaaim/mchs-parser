@@ -10,8 +10,8 @@ readonly class Answer
         private Id $id,
         private string $content,
         private bool $isCorrect
-    )
-    {}
+    ) {
+    }
 
     public function getId(): Id
     {

@@ -29,7 +29,7 @@ class QuestionBuilderTest extends TestCase
 
     private function resultDataProvider(): array
     {
-      return  [
+        return  [
         'id' => '2bd7f71d-3ce3-4978-a356-1a2cbe9dea64',
         'current_question' => [
             'id' => '50fd42d9-de9f-47c4-b8e0-de79cc11e71c',
@@ -66,7 +66,6 @@ class QuestionBuilderTest extends TestCase
         'valid_answer' => 'e5da62c5-923e-478d-83b6-5e4ae41a0e91',
         'questions_passed' => 0,
         'valid_answers' => 'e5da62c5-923e-478d-83b6-5e4ae41a0e91,42f2cfb8-31ca-4f9f-afc1-ca43f2644823'
-      ];
-
+        ];
     }
 }
