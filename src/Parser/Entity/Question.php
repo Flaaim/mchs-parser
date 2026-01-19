@@ -3,16 +3,17 @@
 namespace App\Parser\Entity;
 
 use App\Shared\Domain\ValueObject\Id;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 
 readonly class Question
 {
-    public function __construct(
+    private function __construct(
         private Id $id,
         private int $number,
         private string $content,
         private string $type,
-        private Collection $answers
+        private Collection $answers = new ArrayCollection()
     ) {
     }
     public function getId(): Id
@@ -34,5 +35,25 @@ readonly class Question
     public function getAnswers(): Collection
     {
         return $this->answers;
+    }
+
+    public static function fromArray(array $data): self
+    {
+        $question = new self(
+            new Id($data['id']),
+            $data['question_number'],
+            $data['current_question']['content'],
+            $data['current_question']['type'],
+        );
+
+        if (!empty($data['current_answers'])) {
+            foreach ($data['current_answers'] as $answer) {
+                $answer = Answer::fromArray($answer, $data['valid_answers']);
+                $question->answers->add($answer);
+
+                $answer->appendQuestion($question);
+            }
+        }
+        return $question;
     }
 }
