@@ -1,0 +1,44 @@
+{# ticket.html.twig #}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ответы</title>
+    <style>
+        .answer-correct {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+<div class="ticket">
+    <div class="ticket-header">
+        Ответы МЧС: <a href="https://olimpoks-help.ru" target="_blank">https://olimpoks-help.ru</a>
+    </div>
+    <div class="questions">
+        <h3 class="questions-title">Вопросы ({{ result|length }})</h3>
+
+        {% for question in result %}
+            <div class="question" id="question-{{ question.id }}">
+                <p class="question-text">
+                    <b>{{ loop.index }}. {{ question.content|nl2br }}</b>
+                </p>
+
+                <div class="answers">
+                    {% for answer in question.answers %}
+                        <ul>
+                            <li class="answer {% if answer.isCorrect %}answer-correct{% endif %}"
+                                id="answer-{{ answer.id }}">
+                                <span class="answer-text">{{ answer.content|nl2br }}</span>
+
+                            </li>
+                        </ul>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
