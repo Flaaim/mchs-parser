@@ -2,14 +2,13 @@
 
 declare(strict_types=1);
 
-
 use Dotenv\Dotenv;
 use Laminas\ConfigAggregator\ConfigAggregator;
 use Laminas\ConfigAggregator\PhpFileProvider;
 
 $envValue = getenv('APP_ENV');
 
-if(empty($envValue)){
+if ($envValue === false) {
     $envDir = __DIR__ . '/env';
     $file = $envDir . '/.env';
     if (file_exists($file)) {
@@ -22,7 +21,7 @@ if(empty($envValue)){
 
 $aggregator  = new ConfigAggregator([
     new PhpFileProvider(__DIR__ . '/common/*.php'),
-    new PhpFileProvider(__DIR__ . '/' . (getenv('APP_ENV') ?: 'prod') . '/*.php'),
+    new PhpFileProvider(__DIR__ . '/' . ($envValue ?: 'prod') . '/*.php'),
 ]);
 
 return $aggregator->getMergedConfig();
