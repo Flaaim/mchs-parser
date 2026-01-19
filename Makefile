@@ -3,6 +3,7 @@ down: docker-down-clear
 lint: app-lint
 test: test-unit test-functional
 check: lint test
+fix: app-fix
 test-unit: app-test-unit
 test-functional: app-test-functional
 
@@ -35,6 +36,9 @@ composer-update:
 app-lint:
 	docker-compose run --rm php-cli composer lint
 	docker-compose run --rm php-cli composer cs-check
+
+app-fix:
+	docker-compose run --rm php-cli composer cs-fix
 
 app-test-unit:
 	docker-compose run --rm php-cli composer test -- --testsuite=Unit
